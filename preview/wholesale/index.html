@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Preview: Neve Farms wholesale availability</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&family=Sansita:wght@700&display=swap">
+<style>
+:root{--ink:#17211C;--soft:#56635B;--line:#DCE1DD;--ground:#F4F6F4;--green:#1E4633;--green-dark:#143325;--warn:#9A2A1F}
+*{box-sizing:border-box}
+body{margin:0;font:400 16px/1.4 'Nunito Sans',system-ui,sans-serif;color:var(--ink);background:#fff;padding-bottom:104px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #4B8F6C;outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+header{background:var(--green);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding-top:20px;padding-bottom:20px}
+.brand{font:700 28px/1 Sansita,serif}
+header h1{margin:0;font-size:17px;font-weight:600}
+.tools{display:flex;gap:10px;padding:18px 0;position:sticky;top:0;background:#fff;z-index:2}
+.tools input{flex:1;min-width:0;height:48px;border:1px solid #87938B;border-radius:8px;padding:0 14px}
+.tools button{height:48px;border:1px solid #87938B;border-radius:8px;background:#fff;padding:0 16px;font-weight:700;white-space:nowrap}
+#note{margin:0 0 18px;padding:10px 14px;background:var(--ground);border-radius:8px;font-size:15px}
+span.photo{padding:10px}
+#status{padding:48px 0;text-align:center;color:var(--soft)}
+#status button{margin-top:12px}
+.list{list-style:none;margin:0;padding:0 0 32px;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:32px 22px}
+.item{display:flex;flex-direction:column;min-width:0}
+.photo{display:block;width:100%;aspect-ratio:1;border:0;padding:0;border-radius:8px;overflow:hidden;background:var(--ground);color:var(--soft);font-size:15px}
+.photo img{width:100%;height:100%;object-fit:cover;display:block}
+span.photo{display:grid;place-items:center;text-align:center}
+.info{padding:12px 0;flex:1}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.name{margin:0;font-size:18px;font-weight:800;line-height:1.2;overflow-wrap:anywhere}
+.price{font-size:18px;font-weight:800}
+.color{font-weight:600;margin-top:3px}
+.meta{color:var(--soft);font-size:15px;margin-top:3px}
+.primary{min-height:48px;border:0;border-radius:8px;background:var(--green);color:#fff;font-weight:800;padding:0 22px}
+.primary:hover{background:var(--green-dark)}
+.primary:disabled{background:#5F6B64;cursor:default}
+.qty{display:flex;height:48px}
+.qty .add{flex:1}
+.step{display:flex;flex:1;border:2px solid var(--green);border-radius:8px;overflow:hidden}
+.step button{width:48px;flex:none;border:0;background:#fff;font-size:24px;line-height:1}
+.step input{flex:1;min-width:0;width:40px;border:0;text-align:center;font-weight:800;font-size:18px;background:#fff}
+.out{color:var(--soft);font-weight:700;align-self:center}
+.rows{display:block}
+.rows .item{flex-direction:row;align-items:center;gap:16px;border-bottom:1px solid var(--line);padding:10px 0}
+.rows .photo{width:72px;flex:none;font-size:12px}
+.rows .info{padding:0}
+.rows .top{justify-content:flex-start;gap:14px}
+.rows .qty{width:150px;flex:none}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(23,33,28,.08);z-index:3;padding-bottom:env(safe-area-inset-bottom)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:14px;padding-bottom:14px}
+.bar strong{display:block;font-size:24px;line-height:1.1}
+.bar .primary{min-height:52px;font-size:17px}
+dialog{border:0;padding:0;color:inherit;background:#fff;border-radius:12px;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto}
+dialog::backdrop{background:rgba(15,24,19,.6)}
+.sheet{padding:22px 22px 24px;display:flex;flex-direction:column;gap:16px}
+.sheet h2{margin:0;font-size:25px;line-height:1.15}
+.sheet p{margin:0}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.close{border:0;background:var(--ground);border-radius:8px;min-height:44px;padding:0 16px;font-weight:700}
+.line{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.line small{display:block;font-size:15px;color:var(--soft)}
+.total{display:flex;justify-content:space-between;font-size:21px;font-weight:800;padding-top:12px}
+label{display:flex;flex-direction:column;gap:6px;font-weight:700}
+label input,label textarea{font-weight:400;border:1px solid #87938B;border-radius:8px;padding:12px 14px;width:100%;background:#fff}
+.trap{position:absolute;left:-9999px}
+.fail{border:2px solid var(--warn);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.fail strong{color:var(--warn)}
+.fail a{color:var(--ink);font-weight:800;min-height:44px;display:flex;align-items:center}
+#big{width:min(900px,calc(100vw - 24px))}
+#big img{width:100%;max-height:75dvh;object-fit:contain;display:block;background:var(--ground)}
+#big .head{padding:12px 16px}
+@media (max-width:560px){
+.wrap{padding-left:14px;padding-right:14px}
+.list:not(.rows){grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+.list:not(.rows) .top{display:block}
+.rows .item{flex-wrap:wrap;gap:10px 12px}
+.rows .info{flex:1 1 0;min-width:0}
+.rows .qty{width:100%}
+.tools button{padding:0 12px}
+.step button{width:42px}
+}
+</style>
+</head>
+<body>
+<div style="background:#FFF1C2;color:#17211C;text-align:center;padding:8px 14px;font-weight:700">Preview page. Orders sent here are tests.</div>
+<header><div class="wrap"><div class="brand">Neve Farms</div><h1 id="heading"></h1></div></header>
+<main class="wrap">
+<div class="tools"><input id="find" type="search" placeholder="Search flower or color" aria-label="Search flower or color"><button id="view" type="button">List view</button></div>
+<p id="note" hidden>Preview, using a saved copy of the Dec 30 list. The live site reads your Google Sheet.</p>
+<div id="status" role="status">Loading this week's flowers…</div>
+<ul id="list" class="list"></ul>
+</main>
+<div class="bar" id="bar" hidden><div class="wrap"><div><strong id="barTotal"></strong><span id="barCount"></span></div><button class="primary" id="review" type="button">Review order</button></div></div>
+
+<dialog id="order" aria-labelledby="orderTitle">
+<form class="sheet" id="form">
+<div class="head"><h2 id="orderTitle">Review your order</h2><button class="close" type="button" data-close>Edit</button></div>
+<div id="lines"></div>
+<label><span id="nameLabel"></span><input id="shop" name="organization" autocomplete="organization" required maxlength="120"></label>
+<label>Email address<input id="email" type="email" name="email" autocomplete="email" required maxlength="160"></label>
+<label>Order notes (optional)<textarea id="notes" rows="3" maxlength="1500"></textarea></label>
+<input class="trap" id="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="fail" id="fail" role="alert" hidden><strong>We could not confirm your order.</strong><span>Your order is still here. Try again, or email it to us with the link below.</span><a id="mailto">Email this order to Neve Farms</a></div>
+<p id="previewMsg" role="alert" hidden><strong>This is a preview, so nothing was sent.</strong></p>
+<button class="primary" id="send" style="min-height:54px;font-size:18px">Send order</button>
+</form>
+<div class="sheet" id="done" tabindex="-1" hidden><h2>Order sent</h2><p>Your order number is <strong id="doneId"></strong>. Keep it in case you need to reach us about this order.</p><div id="doneLines"></div><button class="primary" type="button" data-close>Done</button></div>
+</dialog>
+<dialog id="big" aria-labelledby="bigName"><div class="head"><strong id="bigName"></strong><button class="close" type="button" data-close>Close</button></div><img id="bigImg" alt=""></dialog>
+
+<script>
+/* ---------- Settings ---------- */
+const CONFIG = {
+  kind: 'Wholesale',
+  heading: 'Wholesale availability',
+  nameLabel: 'Business name',
+  sheet: '2PACX-1vRIOyNsSoMOuadmjgjESjgaMMjpt_pGZkVHJd3oSmf7EU9Q54facmf_Buhoogy4Cfo44HDYyer2Uxuy',
+  email: 'alexneve@nevefarms.com',
+  formspree: 'https://formspree.io/f/meedoqwj',
+  orderLog: '' /* Google Apps Script web app URL. When set, every order is also saved as a row in a Google Sheet. */
+};
+
+/* Preview only: shown when this file is opened anywhere other than nevefarms.com. The live site always uses the Google Sheet. */
+const LIVE = /(^|\.)nevefarms\.com$/.test(location.hostname);
+const SAMPLE = [["Succulent 'Aeonium Kiwi' 8-12\" stems", "Green", "per stem", "$2.00", "20", "https://i.imgur.com/bF9fopJ.jpeg", "Yes"], ["Curly Willow", "Tall Branches, Stripped", "5", "$7.50", "20", "https://i.imgur.com/3D8zrV2.jpeg", "Yes"], ["Eucalyptus", "Fluffy/True Blue", "GB", "$6.50", "20", "https://i.imgur.com/ufciUef.jpeg", "Yes"], ["Tulip \"Novi Sun\"", "Yellow", "10", "$9.00", "20", "https://i.imgur.com/2v5mJPB.jpeg", "Yes"], ["Tulip \"World Peace\"", "Pink/Yellow Tips", "10", "$9.00", "20", "https://i.imgur.com/9xgejAZ.jpeg", "Yes"], ["Tulip \"World's Favorite\"", "Orange/Yellow Tips", "10", "$9.00", "20", "https://i.imgur.com/wdGCTR1.jpeg", "Yes"], ["Anemone", "White", "10", "$7.50", "10", "https://i.imgur.com/7RprzbP.jpeg", "Yes"], ["Anemone", "Red", "10", "$7.50", "10", "https://i.imgur.com/ggJeHZ5.jpeg", "Yes"], ["Freesia", "Lavender", "10", "$6.50", "20", "https://i.imgur.com/nDCMiSY.jpeg", "Yes"], ["Freesia", "Yellow", "10", "$6.50", "10", "https://i.imgur.com/ZSFXMqC.jpeg", "Yes"], ["Iris", "Blue", "10", "$6.50", "20", "", "Yes"], ["Hellebore \"Pippa's Purple\"", "Mauve Purple", "5-7", "$8.50", "20", "", "Yes"], ["Hellebore \"Bayli's Blush\"", "Pink/Green", "5-7", "$8.50", "20", "", "Yes"], ["Hellebore \"Vibey Velvet\"", "Red/Burg", "5-7", "$8.50", "20", "", "Yes"], ["Hellebore \"Penny's Pink\"", "Mauve Pink", "5-7", "$8.50", "20", "", "Yes"]];
+
+const $ = (id) => document.getElementById(id);
+const money = (n) => '$' + n.toFixed(2);
+const store = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+const KEY = 'neve-' + CONFIG.kind.toLowerCase();
+let preview = false, items = [], cart = store.get(KEY + '-cart', {}), orderId = '', sending = false;
+
+$('heading').textContent = CONFIG.heading;
+$('nameLabel').textContent = CONFIG.nameLabel;
+const me = store.get(KEY + '-me', {});
+$('shop').value = me.shop || ''; $('email').value = me.email || '';
+
+/* ---------- Load the Google Sheet ---------- */
+function parseCSV(t) {
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (q) { if (c === '"') { if (t[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"' && cell === '') q = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else if (c !== '\r') cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+function photos(u) {
+  u = (u || '').trim();
+  if (!/^https?:\/\//i.test(u)) return [];
+  const m = u.match(/imgur\.com\/(?:a\/|gallery\/)?([A-Za-z0-9]+)(\.\w+)?/i);
+  if (!m) return [u];
+  const ext = m[2] || '.jpeg';
+  return ['https://i.imgur.com/' + m[1] + 'l' + ext, 'https://i.imgur.com/' + m[1] + ext];
+}
+function toItems(rows) {
+  const seen = {};
+  return rows.map((r) => r.map((c) => c.trim())).filter((r) => r[0] && r[0].toLowerCase() !== 'variety' && (r[6] || '').toLowerCase() === 'yes').map((r) => {
+    const single = /per stem/i.test(r[2]), stock = parseInt(r[4], 10);
+    let key = r[0] + '|' + r[1]; seen[key] = (seen[key] || 0) + 1; if (seen[key] > 1) key += '|' + seen[key];
+    return { key, name: r[0], color: r[1], price: parseFloat((r[3] || '').replace(/[^0-9.]/g, '')) || 0,
+      stems: single ? 'Sold by the stem' : /^gb$/i.test(r[2]) ? 'Grower bunch' : /^\d/.test(r[2]) ? r[2] + ' stems per bunch' : r[2],
+      unit: single ? ['stem', 'stems'] : ['bunch', 'bunches'], max: Number.isNaN(stock) ? 999 : stock, photos: photos(r[5]) };
+  });
+}
+async function getText(url, ms) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal, cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return await r.text(); } finally { clearTimeout(t); }
+}
+async function load() {
+  if (!LIVE) { preview = true; items = toItems(SAMPLE); $('note').hidden = false; draw(); update(); }
+  else { $('status').hidden = false; $('status').textContent = 'Loading this week\'s flowers…'; }
+  const url = 'https://docs.google.com/spreadsheets/d/e/' + CONFIG.sheet + '/pub?output=csv';
+  const tries = [url, url, 'https://api.allorigins.win/raw?url=' + encodeURIComponent(url), 'https://corsproxy.io/?' + encodeURIComponent(url)];
+  for (const u of tries) {
+    try {
+      const rows = parseCSV(await getText(u, 9000));
+      if (!rows.some((r) => (r[0] || '').trim().toLowerCase() === 'variety')) throw new Error('not the sheet');
+      preview = false; $('note').hidden = true; items = toItems(rows);
+      for (const k of Object.keys(cart)) { const i = items.find((x) => x.key === k); if (!i || !i.max) delete cart[k]; else cart[k] = Math.min(cart[k], i.max); }
+      draw(); update(); return;
+    } catch (e) { console.warn('Sheet load failed', e); }
+  }
+  if (preview) return;
+  $('status').innerHTML = 'The flower list did not load. Check your connection.<br><button class="primary" type="button">Try again</button>';
+  $('status').querySelector('button').onclick = load;
+}
+
+/* ---------- Draw ---------- */
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function noPhoto(i) { return el('span', 'photo', i.photos.length ? (LIVE ? 'Photo did not load' : 'Your photo shows here on the live site') : 'No photo yet'); }
+function photo(i) {
+  if (!i.photos.length) return noPhoto(i);
+  const b = el('button', 'photo'), img = el('img'); let n = 0;
+  b.type = 'button'; b.setAttribute('aria-label', 'Enlarge photo of ' + i.name + ' ' + i.color);
+  img.alt = ''; img.loading = 'lazy'; img.referrerPolicy = 'no-referrer';
+  img.addEventListener('error', () => { n++; if (n < i.photos.length) img.src = i.photos[n]; else b.replaceWith(noPhoto(i)); });
+  img.src = i.photos[0]; b.append(img);
+  b.onclick = () => { $('bigName').textContent = i.name + ', ' + i.color; $('bigImg').referrerPolicy = 'no-referrer'; $('bigImg').alt = i.name + ' ' + i.color; $('bigImg').src = i.photos[i.photos.length - 1]; $('big').showModal(); };
+  return b;
+}
+function qty(i) {
+  const box = el('div', 'qty'), label = i.name + ' ' + i.color;
+  const paint = (focus) => {
+    box.replaceChildren();
+    const n = cart[i.key] || 0;
+    if (i.max < 1) { box.append(el('span', 'out', 'Sold out')); return; }
+    if (!n) { const a = el('button', 'primary add', 'Add'); a.type = 'button'; a.setAttribute('aria-label', 'Add ' + label); a.onclick = () => set(1, '+'); box.append(a); if (focus) a.focus(); return; }
+    const s = el('div', 'step'), minus = el('button', '', '−'), plus = el('button', '', '+'), inp = el('input');
+    minus.type = plus.type = 'button'; minus.setAttribute('aria-label', 'One less ' + label); plus.setAttribute('aria-label', 'One more ' + label);
+    inp.inputMode = 'numeric'; inp.value = n; inp.setAttribute('aria-label', 'Quantity of ' + label);
+    minus.onclick = () => set(n - 1, '-'); plus.onclick = () => set(n + 1, '+'); plus.disabled = n >= i.max;
+    inp.onfocus = () => inp.select(); inp.onchange = () => set(parseInt(inp.value, 10) || 0);
+    s.append(minus, inp, plus); box.append(s);
+    if (focus === '+') (plus.disabled ? minus : plus).focus(); if (focus === '-') minus.focus();
+  };
+  const set = (v, focus) => { v = Math.max(0, Math.min(i.max, v)); if (v) cart[i.key] = v; else delete cart[i.key]; orderId = ''; paint(focus); update(); };
+  paint(); return box;
+}
+function draw() {
+  const f = $('find').value.trim().toLowerCase();
+  const show = items.filter((i) => !f || (i.name + ' ' + i.color).toLowerCase().includes(f));
+  $('list').replaceChildren(...show.map((i) => {
+    const li = el('li', 'item'), info = el('div', 'info'), top = el('div', 'top');
+    top.append(el('h2', 'name', i.name), el('div', 'price', money(i.price)));
+    info.append(top, el('div', 'color', i.color), el('div', 'meta', i.stems));
+    if (i.max > 0 && i.max < 999) info.append(el('div', 'meta', i.max + ' ' + i.unit[i.max === 1 ? 0 : 1] + ' available'));
+    li.append(photo(i), info, qty(i)); return li;
+  }));
+  $('status').hidden = show.length > 0;
+  if (!show.length) $('status').textContent = items.length ? 'No match. Try another flower or color.' : 'Nothing is listed this week. Check back soon.';
+}
+const lines = () => items.filter((i) => cart[i.key]).map((i) => ({ ...i, n: cart[i.key], sum: cart[i.key] * i.price }));
+const total = (l) => l.reduce((t, x) => t + x.sum, 0);
+const count = (x) => x.n + ' ' + x.unit[x.n === 1 ? 0 : 1];
+function update() {
+  const l = lines(), n = l.length;
+  store.set(KEY + '-cart', cart);
+  $('bar').hidden = !n; $('barTotal').textContent = money(total(l)); $('barCount').textContent = n + (n === 1 ? ' variety' : ' varieties');
+}
+function drawLines(box, l) {
+  box.replaceChildren(...l.map((x) => { const d = el('div', 'line'), a = el('div'); a.append(el('strong', '', x.name), el('small', '', x.color), el('small', '', count(x) + ' at ' + money(x.price))); d.append(a, el('strong', '', money(x.sum))); return d; }));
+  const t = el('div', 'total'); t.append(el('span', '', 'Total'), el('span', '', money(total(l)))); box.append(t);
+}
+
+/* ---------- Send ---------- */
+function makeId() { const d = new Date(), p = (n) => String(n).padStart(2, '0'), a = 'ABCDEFGHJKMNPQRSTUVWXYZ23456789'; return 'NF-' + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Array.from({ length: 4 }, () => a[Math.floor(Math.random() * a.length)]).join(''); }
+async function post(url, headers, body, ok) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 20000);
+  try { const r = await fetch(url, { method: 'POST', headers, body: JSON.stringify(body), signal: c.signal }); const j = await r.json().catch(() => ({})); return ok(r, j); }
+  catch (e) { console.warn('Send failed', url, e); return false; } finally { clearTimeout(t); }
+}
+function deliver(o) {
+  const json = { 'Content-Type': 'application/json', Accept: 'application/json' };
+  const subject = 'TEST ' + o.kind + ' order ' + o.id + ' from ' + o.shop;
+  const mail = { Order_Number: o.id, Name: o.shop, email: o.email, Order: o.text, Total: o.total, Notes: o.notes || 'None', _subject: subject };
+  const spree = post(CONFIG.formspree, json, mail, (r, j) => r.ok && !j.errors && !j.error);
+  /* With the order log on, only the log can confirm the order. Formspree still gets a copy. */
+  if (CONFIG.orderLog) return post(CONFIG.orderLog, { 'Content-Type': 'text/plain;charset=utf-8' }, o, (r, j) => j.ok === true && j.id === o.id);
+  const submit = post('https://formsubmit.co/ajax/' + CONFIG.email, json, { ...mail, _template: 'box', _autoresponse: 'Thank you for your Neve Farms order. Your order number is ' + o.id + '.' }, (r, j) => r.ok && String(j.success) === 'true');
+  return Promise.all([spree, submit]).then((r) => r.some(Boolean));
+}
+$('form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const l = lines();
+  if (sending || !l.length || $('trap').value) return;
+  if (preview) { $('previewMsg').hidden = false; return; }
+  sending = true; orderId = orderId || makeId();
+  const o = { id: orderId, kind: CONFIG.kind, shop: $('shop').value.trim(), email: $('email').value.trim(), notes: $('notes').value.trim(), total: money(total(l)),
+    text: l.map((x) => count(x) + ', ' + x.name + ', ' + x.color + ', ' + x.stems + ', ' + money(x.price) + ' each, ' + money(x.sum)).join('\n') };
+  store.set(KEY + '-me', { shop: o.shop, email: o.email });
+  $('fail').hidden = true; $('send').disabled = true; $('send').textContent = 'Sending, keep this page open…';
+  const saved = await deliver(o);
+  sending = false; $('send').disabled = false; $('send').textContent = 'Send order';
+  if (saved) {
+    $('doneId').textContent = o.id; drawLines($('doneLines'), l); $('form').hidden = true; $('done').hidden = false; $('done').focus();
+    cart = {}; orderId = ''; $('notes').value = ''; draw(); update();
+  } else {
+    $('mailto').href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(o.kind + ' order ' + o.id + ' from ' + o.shop) + '&body=' + encodeURIComponent(o.text + '\n\nTotal: ' + o.total + '\nNotes: ' + (o.notes || 'None') + '\nFrom: ' + o.shop + ', ' + o.email);
+    $('fail').hidden = false; $('fail').scrollIntoView({ block: 'center' }); $('send').textContent = 'Try again';
+  }
+});
+
+$('review').onclick = () => { drawLines($('lines'), lines()); $('form').hidden = false; $('done').hidden = true; $('order').showModal(); $('order').scrollTop = 0; };
+$('order').addEventListener('cancel', (e) => { if (sending) e.preventDefault(); });
+document.querySelectorAll('[data-close]').forEach((b) => { b.onclick = () => { if (!sending) b.closest('dialog').close(); }; });
+$('find').oninput = draw;
+const setView = (rows) => { $('list').classList.toggle('rows', rows); $('view').textContent = rows ? 'Photo view' : 'List view'; store.set(KEY + '-rows', rows); };
+$('view').onclick = () => setView(!$('list').classList.contains('rows'));
+setView(store.get(KEY + '-rows', false));
+load();
+</script>
+</body>
+</html>
