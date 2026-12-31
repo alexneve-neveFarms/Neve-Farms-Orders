@@ -282,10 +282,10 @@ $('form').addEventListener('submit', async (e) => {
   sending = false; $('send').disabled = false; $('send').textContent = 'Send order';
   if (reply) {
     $('doneMail').textContent = reply.confirmed ? 'We emailed a copy of your order to ' + o.email + '.' : 'Neve Farms has your order, but we could not email your copy. Please take a screenshot.';
-    $('doneId').textContent = o.id; drawLines($('doneLines'), l); $('form').hidden = true; $('done').hidden = false; $('done').focus();
+    $('doneId').textContent = reply.number || o.id; drawLines($('doneLines'), l); $('form').hidden = true; $('done').hidden = false; $('done').focus();
     cart = {}; orderId = ''; $('notes').value = ''; draw(); update();
   } else {
-    $('mailto').href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(o.kind + ' order ' + o.id + ' from ' + o.shop) + '&body=' + encodeURIComponent(o.text + '\n\nTotal: ' + o.total + '\nNotes: ' + (o.notes || 'None') + '\nFrom: ' + o.shop + ', ' + o.email);
+    $('mailto').href = 'mailto:' + CONFIG.email + '?subject=' + encodeURIComponent(o.kind + ' order, NF website, from ' + o.shop) + '&body=' + encodeURIComponent(o.text + '\n\nTotal: ' + o.total + '\nNotes: ' + (o.notes || 'None') + '\nFrom: ' + o.shop + ', ' + o.email);
     $('fail').hidden = false; $('fail').scrollIntoView({ block: 'center' }); $('send').textContent = 'Try again';
   }
 });
